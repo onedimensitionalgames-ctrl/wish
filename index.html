@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Happy Birthday Haranshi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@500;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0d0221;
+    --gold:#FFD166;
+    --pink:#FF8AC6;
+    --lavender:#CDB4FF;
+    --deep:#24004A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{
+    width:100%;height:100%;height:100dvh;overflow:hidden;
+    background:radial-gradient(ellipse at 30% 20%, #1a0a3d 0%, #0d0221 55%, #060113 100%);
+    font-family:'Sora',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    user-select:none;
+  }
+
+  /* Starfield & Background Effects */
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+  .star{
+    position:absolute;border-radius:50%;background:#fff;
+    animation:twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle{0%,100%{opacity:.2;transform:scale(0.8);}50%{opacity:1;transform:scale(1.2);}}
+
+  .nebula{
+    position:fixed;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0;
+    mix-blend-mode:screen;
+  }
+  #neb1{width:380px;height:380px;top:-80px;left:-80px;background:rgba(120,30,180,.35);animation:drift1 22s ease-in-out infinite;}
+  #neb2{width:350px;height:350px;bottom:-100px;right:-80px;background:rgba(30,60,150,.3);animation:drift2 26s ease-in-out infinite;}
+  @keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,20px)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,-20px)}}
+
+  #grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.25;mix-blend-mode:overlay;}
+  #vignette{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    background:radial-gradient(ellipse at center, transparent 35%, rgba(6,1,19,.75) 100%);
+  }
+
+  /* STICKER OUTLINE EFFECT */
+  .sticker-effect {
+    filter: 
+      drop-shadow(2px 0 0 #ffffff) 
+      drop-shadow(-2px 0 0 #ffffff) 
+      drop-shadow(0 2px 0 #ffffff) 
+      drop-shadow(0 -2px 0 #ffffff) 
+      drop-shadow(1.5px 1.5px 0 #ffffff) 
+      drop-shadow(-1.5px -1.5px 0 #ffffff) 
+      drop-shadow(1.5px -1.5px 0 #ffffff) 
+      drop-shadow(-1.5px 1.5px 0 #ffffff)
+      drop-shadow(0 8px 12px rgba(0,0,0,0.55));
+  }
+
+  /* Magical UI Button */
+  #ui{
+    position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+    pointer-events:none;
+  }
+  #btnWrap{
+    pointer-events:auto;position:relative;width:190px;height:190px;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    opacity:0;transform:translateY(30px) scale(.85);
+    transition:opacity 1.2s cubic-bezier(.16,1,.3,1), transform 1.2s cubic-bezier(.16,1,.3,1);
+  }
+  #btnWrap.show{opacity:1;transform:translateY(0) scale(1);}
+  #btnWrap.hide{
+    opacity:0;transform:translateY(-30px) scale(.3);filter:blur(10px);
+    transition:opacity .8s ease, transform .8s ease, filter .8s ease;
+    pointer-events:none;
+  }
+
+  #glow{
+    position:absolute;width:230px;height:230px;border-radius:50%;
+    background:radial-gradient(circle, rgba(205,180,255,.5) 0%, rgba(90,24,154,.2) 40%, transparent 70%);
+    filter:blur(15px);animation:pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.45;transform:scale(1.0)}50%{opacity:.75;transform:scale(1.12)}}
+
+  #ring{
+    position:absolute;width:186px;height:186px;border-radius:50%;
+    background:conic-gradient(from 0deg, rgba(255,209,102,0) 0%, rgba(255,209,102,.4) 15%, rgba(255,209,102,0) 30%, rgba(0,212,255,.3) 50%, rgba(0,212,255,0) 65%, rgba(255,138,198,.35) 80%, rgba(255,138,198,0) 100%);
+    animation:spin 8s linear infinite;
+  }
+  @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+  #ringBorder{
+    position:absolute;width:178px;height:178px;border-radius:50%;
+    border:1.5px solid rgba(255,209,102,.35);
+    box-shadow:0 0 20px rgba(255,209,102,.2), inset 0 0 15px rgba(255,209,102,.1);
+  }
+
+  #core{
+    position:relative;width:156px;height:156px;border-radius:50%;
+    background:linear-gradient(145deg, rgba(50,15,80,.95) 0%, rgba(13,2,33,.98) 50%, rgba(36,0,70,.95) 100%);
+    box-shadow:inset 0 2px 6px rgba(255,255,255,.1), 0 8px 24px rgba(0,0,0,.6);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;
+  }
+  #core .label{
+    font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+    color:var(--lavender);text-align:center;line-height:1.4;
+    text-shadow:0 0 10px rgba(205,180,255,.5);
+  }
+
+  /* Birthday Card Overlay */
+  #cardOverlay{
+    position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
+    padding:20px;pointer-events:none;opacity:0;transition:opacity 1s ease;
+  }
+  #cardOverlay.show{opacity:1;pointer-events:auto;}
+  
+  #cardWrapper{
+    position:relative;
+    width:100%;
+    max-width:380px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+
+  /* ELEGANT FLORAL BORDER FRAME */
+  .floral-border-container {
+    position: absolute;
+    inset: -14px;
+    border-radius: 32px;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 1.2s cubic-bezier(.16,1,.3,1), transform 1.2s cubic-bezier(.16,1,.3,1);
+    box-shadow: inset 0 0 15px rgba(255, 138, 198, 0.2);
+  }
+  .floral-border-container.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .floral-corner {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    filter: drop-shadow(0 0 8px rgba(255, 209, 102, 0.6)) drop-shadow(0 0 12px rgba(255, 138, 198, 0.5));
+  }
+
+  .floral-corner.top-left { top: -12px; left: -12px; }
+  .floral-corner.top-right { top: -12px; right: -12px; transform: scaleX(-1); }
+  .floral-corner.bottom-left { bottom: -12px; left: -12px; transform: scaleY(-1); }
+  .floral-corner.bottom-right { bottom: -12px; right: -12px; transform: scale(-1, -1); }
+
+  #card{
+    position:relative;width:100%;max-height:78dvh;overflow-y:auto;
+    border-radius:24px;padding:38px 22px 28px 22px;
+    background:linear-gradient(140deg, rgba(36,0,70,.85) 0%, rgba(13,2,33,.94) 50%, rgba(90,24,154,.7) 100%);
+    backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);
+    border:1.5px solid rgba(255,209,102,.5);
+    box-shadow:0 12px 40px rgba(0,0,0,.7), 0 0 50px rgba(90,24,154,.3), inset 0 0 20px rgba(255,138,198,.15);
+    opacity:0;transform:scale(.85) translateY(40px);
+    transition:opacity 1.2s cubic-bezier(.16,1,.3,1), transform 1.2s cubic-bezier(.16,1,.3,1);
+    text-align:center;
+    z-index:2;
+  }
+  #card.show{opacity:1;transform:scale(1) translateY(0);}
+  #card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg, transparent, rgba(255,209,102,.8), rgba(255,138,198,.8), transparent);
+  }
+
+  /* SMALL STICKERS POSITIONED ALONG FLORAL BORDER */
+  .card-sticker {
+    position:absolute;
+    z-index:10;
+    pointer-events:none;
+    opacity:0;
+    transition:transform 0.8s cubic-bezier(.16,1,.3,1), opacity 0.8s ease;
+  }
+  .card-sticker.show { opacity:1; }
+
+  #sticker-top-left { top:-28px; left:-14px; width:65px; transform:rotate(-14deg) scale(0.5); }
+  #sticker-top-left.show { transform:rotate(-14deg) scale(1); }
+
+  #sticker-top-right { top:-26px; right:-12px; width:65px; transform:rotate(15deg) scale(0.5); }
+  #sticker-top-right.show { transform:rotate(15deg) scale(1); }
+
+  #sticker-bottom-left { bottom:-20px; left:-12px; width:62px; transform:rotate(-10deg) scale(0.5); }
+  #sticker-bottom-left.show { transform:rotate(-10deg) scale(1); }
+
+  #sticker-bottom-right { bottom:-18px; right:-10px; width:42px; transform:rotate(12deg) scale(0.4); }
+  #sticker-bottom-right.show { transform:rotate(12deg) scale(0.7); }
+
+  .msg{
+    opacity:0;transform:translateY(15px);filter:blur(5px);
+    transition:all .8s cubic-bezier(.16,1,.3,1);
+  }
+  .msg.show{opacity:1;transform:translateY(0);filter:blur(0);}
+  
+  .msg.eyebrow{
+    font-family:'Cinzel',serif;font-size:11px;font-weight:600;letter-spacing:4px;
+    text-transform:uppercase;color:rgba(205,180,255,.8);margin-bottom:8px;
+  }
+  .msg.name{
+    font-family:'Great Vibes', cursive;font-size:54px;line-height:1.1;
+    background:linear-gradient(120deg, #FFD166 0%, #FF8AC6 50%, #CDB4FF 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 16px rgba(255,209,102,.4));margin-bottom:4px;
+  }
+  .msg.title{
+    font-size:20px;font-weight:700;color:var(--gold);
+    text-shadow:0 0 15px rgba(255,209,102,.4);letter-spacing:1px;margin-bottom:12px;
+  }
+  .msg.body{
+    font-size:13.5px;font-weight:400;color:var(--lavender);line-height:1.6;
+    text-shadow:0 0 8px rgba(205,180,255,.2);margin-bottom:18px;
+  }
+  .msg.closing{
+    font-size:17px;font-weight:600;color:var(--pink);
+    text-shadow:0 0 10px rgba(255,138,198,.4);
+  }
+
+  /* WISH BUTTON & RECORDING STATUS */
+  .wish-btn-container {
+    margin: 18px 0 12px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .wish-btn {
+    background: linear-gradient(135deg, #FFD166 0%, #FF8AC6 100%);
+    border: none;
+    color: #24004A;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 209, 102, 0.4), 0 0 10px rgba(255, 138, 198, 0.3);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .wish-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 209, 102, 0.6);
+  }
+  .wish-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .rec-indicator {
+    font-size: 11px;
+    color: #FF8AC6;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .rec-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .rec-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #ff3366;
+    border-radius: 50%;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+  .live-transcript {
+    font-size: 12px;
+    color: var(--gold);
+    font-style: italic;
+    max-width: 280px;
+    margin-top: 4px;
+    text-transform: none;
+    letter-spacing: 0;
+    text-shadow: 0 0 8px rgba(255,209,102,0.4);
+  }
+
+  /* WISH POPUP MODAL */
+  #wishPopup {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(6, 1, 19, 0.85);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+  #wishPopup.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .popup-content {
+    background: linear-gradient(135deg, rgba(50,15,80,0.95), rgba(13,2,33,0.98));
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 30px 24px;
+    text-align: center;
+    max-width: 320px;
+    box-shadow: 0 0 30px rgba(255,209,102,0.5);
+    transform: scale(0.8);
+    transition: transform 0.5s cubic-bezier(.16,1,.3,1);
+  }
+  #wishPopup.show .popup-content {
+    transform: scale(1);
+  }
+  .popup-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .popup-body {
+    font-size: 14px;
+    color: var(--lavender);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .popup-close-btn {
+    background: var(--gold);
+    color: var(--deep);
+    border: none;
+    padding: 8px 20px;
+    font-weight: 700;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Sora', sans-serif;
+  }
+
+  .divider{
+    width:50px;height:1px;margin:10px auto 16px auto;
+    background:linear-gradient(90deg, transparent, rgba(255,209,102,.6), transparent);
+    opacity:0;transition:opacity 1s ease;
+  }
+  .divider.show{opacity:1;}
+
+  /* Floating particle effect */
+  .particle{
+    position:fixed;pointer-events:none;border-radius:50%;
+    animation:floatUp linear forwards;
+  }
+  @keyframes floatUp{
+    0%{opacity:1;transform:translate(0,0) scale(1);}
+    100%{opacity:0;transform:translate(var(--dx), var(--dy)) scale(0.2);}
+  }
+</style>
+</head>
+<body>
+
+<div class="nebula" id="neb1"></div>
+<div class="nebula" id="neb2"></div>
+<div id="stars"></div>
+<canvas id="grain"></canvas>
+<div id="vignette"></div>
+
+<!-- Unlock Button -->
+<div id="ui">
+  <div id="btnWrap">
+    <div id="glow"></div>
+    <div id="ring"></div>
+    <div id="ringBorder"></div>
+    <div id="core">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L14.09 8.26L20.18 8.64L15.54 12.74L17.12 19.02L12 15.77L6.88 19.02L8.46 12.74L3.82 8.64L9.91 8.26L12 2Z"
+          fill="url(#starGrad)" stroke="rgba(255,209,102,0.6)" stroke-width="0.5"/>
+        <defs>
+          <linearGradient id="starGrad" x1="3.82" y1="2" x2="20.18" y2="19.02">
+            <stop offset="0%" stop-color="#FFD166"/>
+            <stop offset="100%" stop-color="#FF8AC6"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="label">Unlock Your<br/>Birthday</div>
+    </div>
+  </div>
+</div>
+
+<!-- Wish Card Overlay -->
+<div id="cardOverlay">
+  <div id="cardWrapper">
+    
+    <div id="floralBorder" class="floral-border-container">
+      <svg class="floral-corner top-left" viewBox="0 0 100 100" fill="none">
+        <path d="M10 90 C 10 30, 30 10, 90 10" stroke="#FFD166" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M20 90 C 20 45, 45 20, 90 20" stroke="#FF8AC6" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+        <circle cx="28" cy="28" r="8" fill="#FF8AC6"/>
+        <circle cx="28" cy="28" r="4" fill="#FFD166"/>
+      </svg>
+      <svg class="floral-corner top-right" viewBox="0 0 100 100" fill="none">
+        <path d="M10 90 C 10 30, 30 10, 90 10" stroke="#FFD166" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M20 90 C 20 45, 45 20, 90 20" stroke="#FF8AC6" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+        <circle cx="28" cy="28" r="8" fill="#FF8AC6"/>
+        <circle cx="28" cy="28" r="4" fill="#FFD166"/>
+      </svg>
+      <svg class="floral-corner bottom-left" viewBox="0 0 100 100" fill="none">
+        <path d="M10 90 C 10 30, 30 10, 90 10" stroke="#FFD166" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M20 90 C 20 45, 45 20, 90 20" stroke="#FF8AC6" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+        <circle cx="28" cy="28" r="8" fill="#FF8AC6"/>
+        <circle cx="28" cy="28" r="4" fill="#FFD166"/>
+      </svg>
+      <svg class="floral-corner bottom-right" viewBox="0 0 100 100" fill="none">
+        <path d="M10 90 C 10 30, 30 10, 90 10" stroke="#FFD166" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M20 90 C 20 45, 45 20, 90 20" stroke="#FF8AC6" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+        <circle cx="28" cy="28" r="8" fill="#FF8AC6"/>
+        <circle cx="28" cy="28" r="4" fill="#FFD166"/>
+      </svg>
+    </div>
+
+    <!-- Stickers -->
+    <img id="sticker-top-left" class="card-sticker sticker-effect" src="image1.png" alt="sticker" />
+    <img id="sticker-top-right" class="card-sticker sticker-effect" src="ChatGPT Image Jul 31, 2026, 02_21_13 PM.png" alt="sticker" />
+    <img id="sticker-bottom-left" class="card-sticker sticker-effect" src=",.png" alt="sticker" />
+    <img id="sticker-bottom-right" class="card-sticker sticker-effect" src="imagel.png" alt="sticker" />
+
+    <div id="card">
+      <div id="msgContainer"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Wish Granted Popup Modal -->
+<div id="wishPopup">
+  <div class="popup-content">
+    <div class="popup-title">Wish Sent! ✨</div>
+    <div class="popup-body" id="popupMessage">Your voice wish has been sent to the stars! 🌟</div>
+    <button class="popup-close-btn" onclick="closePopup()">Thank You</button>
+  </div>
+</div>
+
+<script>
+  // PASTE YOUR DISCORD WEBHOOK URL HERE:
+  const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1532686712986271818/xyGtBZEueuqqCu9XromKNUFu_--Blv5KXV3r64xeb_7LFbpvzPMlC8PmXZYdZJ0ckINh";
+
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx;
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let recognition = null;
+  let transcribedWish = "";
+  let recTimer = null;
+  let timeLeft = 35;
+
+  function initAudio() {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playSparkleSound() {
+    initAudio();
+    const notes = [523.25, 659.25, 783.99, 987.77, 1046.50, 1318.51, 1567.98, 2093.00];
+    notes.forEach((freq, index) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      const startTime = audioCtx.currentTime + index * 0.07;
+      gain.gain.setValueAtTime(0, startTime);
+      gain.gain.linearRampToValueAtTime(0.12, startTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.8);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + 0.8);
+    });
+  }
+
+  function playBirthdayMelody() {
+    initAudio();
+    const tune = [
+      { f: 261.63, d: 0.35, t: 0.2 },
+      { f: 261.63, d: 0.35, t: 0.55 },
+      { f: 293.66, d: 0.55, t: 0.9 },
+      { f: 261.63, d: 0.55, t: 1.5 },
+      { f: 349.23, d: 0.55, t: 2.1 },
+      { f: 329.63, d: 1.0,  t: 2.7 }
+    ];
+    tune.forEach(note => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = note.f;
+      const startTime = audioCtx.currentTime + note.t;
+      gain.gain.setValueAtTime(0, startTime);
+      gain.gain.linearRampToValueAtTime(0.18, startTime + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + note.d);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + note.d);
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    initStarfield();
+    initGrainCanvas();
+    setTimeout(() => {
+      document.getElementById('btnWrap').classList.add('show');
+    }, 400);
+  });
+
+  function initStarfield() {
+    const container = document.getElementById('stars');
+    for (let i = 0; i < 75; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 2.5 + 1;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 3 + 's';
+      star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+      container.appendChild(star);
+    }
+  }
+
+  function initGrainCanvas() {
+    const canvas = document.getElementById('grain');
+    const ctx = canvas.getContext('2d');
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const imgData = ctx.createImageData(canvas.width, canvas.height);
+      for (let i = 0; i < imgData.data.length; i += 4) {
+        const val = Math.random() * 255;
+        imgData.data[i] = val;
+        imgData.data[i+1] = val;
+        imgData.data[i+2] = val;
+        imgData.data[i+3] = 16;
+      }
+      ctx.putImageData(imgData, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+  }
+
+  document.getElementById('btnWrap').addEventListener('click', (e) => {
+    e.stopPropagation();
+    createBurst(e.clientX, e.clientY);
+    playSparkleSound();
+    playBirthdayMelody();
+    document.getElementById('btnWrap').classList.add('hide');
+    setTimeout(revealCard, 600);
+  });
+
+  function revealCard() {
+    const overlay = document.getElementById('cardOverlay');
+    const card = document.getElementById('card');
+    const container = document.getElementById('msgContainer');
+    const floralBorder = document.getElementById('floralBorder');
+    const stickers = document.querySelectorAll('.card-sticker');
+
+    container.innerHTML = `
+      <div class="msg eyebrow">A Magical Realm Awaits</div>
+      <div class="msg name">Haranshi</div>
+      <div class="msg title">Happy Birthday!</div>
+      <div class="divider"></div>
+      <div class="msg body">
+        May your journey be filled with stardust, sweet dreams, and eternal magic. 
+        May every star in the night sky shine brighter just for you today!
+      </div>
+      <div class="msg wish-btn-container">
+        <button id="makeWishBtn" class="wish-btn" onclick="startWishRecording()">
+          <span>🎙️ Speak Your Wish</span>
+        </button>
+        <div id="recIndicator" class="rec-indicator">
+          <div class="rec-row">
+            <div class="rec-dot"></div>
+            <span>Recording Voice Wish... <strong id="timerDisplay">35s</strong></span>
+          </div>
+          <div id="liveText" class="live-transcript">Speak your wish out loud...</div>
+        </div>
+      </div>
+      <div class="msg closing">✨ Wishing You Infinite Joy ✨</div>
+    `;
+
+    overlay.classList.add('show');
+    card.classList.add('show');
+    floralBorder.classList.add('show');
+
+    const elements = container.querySelectorAll('.msg, .divider');
+    elements.forEach((el, idx) => {
+      setTimeout(() => el.classList.add('show'), 300 + idx * 250);
+    });
+
+    stickers.forEach((sticker, idx) => {
+      setTimeout(() => sticker.classList.add('show'), 500 + idx * 180);
+    });
+  }
+
+  // RECORD VOICE AUDIO + TRANSCRIBE
+  async function startWishRecording() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRecorder = new MediaRecorder(stream);
+      audioChunks = [];
+
+      mediaRecorder.ondataavailable = e => {
+        if (e.data.size > 0) audioChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+        sendAudioToDiscord(audioBlob, transcribedWish);
+      };
+
+      // Realtime Speech-to-Text
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRecognition) {
+        transcribedWish = "";
+        recognition = new SpeechRecognition();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.lang = 'en-US';
+
+        recognition.onresult = (e) => {
+          let currentText = '';
+          for (let i = 0; i < e.results.length; i++) {
+            currentText += e.results[i][0].transcript + ' ';
+          }
+          transcribedWish = currentText.trim();
+          document.getElementById('liveText').innerText = `"${transcribedWish}"`;
+        };
+
+        recognition.start();
+      }
+
+      mediaRecorder.start();
+
+      document.getElementById('makeWishBtn').style.display = 'none';
+      document.getElementById('recIndicator').style.display = 'flex';
+
+      timeLeft = 35;
+      document.getElementById('timerDisplay').innerText = '35s';
+
+      recTimer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('timerDisplay').innerText = timeLeft + 's';
+        if (timeLeft <= 0) {
+          stopWishRecording();
+        }
+      }, 1000);
+
+    } catch (err) {
+      alert("Microphone permission is required to record your wish!");
+    }
+  }
+
+  function stopWishRecording() {
+    if (recTimer) clearInterval(recTimer);
+    if (recognition) {
+      recognition.stop();
+    }
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+      mediaRecorder.stop();
+      mediaRecorder.stream.getTracks().forEach(track => track.stop());
+    }
+
+    document.getElementById('recIndicator').style.display = 'none';
+    document.getElementById('makeWishBtn').style.display = 'inline-flex';
+    document.getElementById('makeWishBtn').disabled = true;
+    document.getElementById('makeWishBtn').innerText = "✨ Wish Sent ✨";
+  }
+
+  // SEND VOICE AUDIO (.WEBM) + TRANSCRIPT DIRECTLY TO DISCORD
+  function sendAudioToDiscord(audioBlob, transcriptText) {
+    if (!DISCORD_WEBHOOK_URL || DISCORD_WEBHOOK_URL === "YOUR_DISCORD_WEBHOOK_URL_HERE") {
+      console.warn("Discord Webhook URL not configured!");
+      showPopup(transcriptText);
+      return;
+    }
+
+    const now = new Date();
+    const timeStamp = now.toLocaleString();
+
+    const formData = new FormData();
+    formData.append('file', audioBlob, `haranshi_wish_${Date.now()}.webm`);
+    formData.append('content', `🎂 **New Birthday Wish from Haranshi!**\n📅 **Recorded at:** ${timeStamp}\n📝 **Transcribed Text:** "${transcriptText || 'No speech detected'}"`);
+
+    fetch(DISCORD_WEBHOOK_URL, {
+      method: 'POST',
+      body: formData
+    })
+    .then(res => console.log('Successfully delivered audio wish to Discord!'))
+    .catch(err => console.error('Error sending audio to Discord:', err));
+
+    showPopup(transcriptText);
+  }
+
+  function showPopup(wishText) {
+    playSparkleSound();
+    document.getElementById('wishPopup').classList.add('show');
+  }
+
+  function closePopup() {
+    document.getElementById('wishPopup').classList.remove('show');
+  }
+
+  function createBurst(x, y) {
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const colors = ['#FFD166', '#FF8AC6', '#CDB4FF', '#FFFFFF'];
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      const size = Math.random() * 5 + 3;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = x + 'px';
+      p.style.top = y + 'px';
+      const angle = Math.random() * Math.PI * 2;
+      const dist = Math.random() * 100 + 30;
+      p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+      p.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+      p.style.animationDuration = (Math.random() * 0.6 + 0.6) + 's';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1200);
+    }
+  }
+</script>
+</body>
+</html>
