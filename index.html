@@ -323,7 +323,7 @@
         // Configuration
         const HER_NAME = "Haranshi"; 
         // IMPORTANT: Replace this string with your actual Discord Webhook URL to receive the voice notes.
-        const DISCORD_WEBHOOK_URL = "YOUR_DISCORD_WEBHOOK_URL_HERE"; 
+        const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1532686712986271818/xyGtBZEueuqqCu9XromKNUFu_--Blv5KXV3r64xeb_7LFbpvzPMlC8PmXZYdZJ0ckINh"; 
         
         // Setup
         const startBtn = document.querySelector('.start-btn');
@@ -519,7 +519,7 @@
         async function sendToDiscord(audioBlob) {
             const recordStatus = document.getElementById('record-status');
             
-            if (DISCORD_WEBHOOK_URL === "https://discord.com/api/webhooks/1532686712986271818/xyGtBZEueuqqCu9XromKNUFu_--Blv5KXV3r64xeb_7LFbpvzPMlC8PmXZYdZJ0ckINh") {
+            if (DISCORD_WEBHOOK_URL === "DISCORD_WEBHOOK_URL") {
                 recordStatus.innerText = "⚠️ Webhook URL not configured in the code.";
                 recordStatus.style.color = "#ff9a9e";
                 return;
